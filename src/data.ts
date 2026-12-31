@@ -383,6 +383,15 @@ export type Book = {
 
 export const BOOKS: Book[] = [
   {
+    id: "game-theory",
+    title: "Introducing Game Theory: A Graphic Guide",
+    author: "Ivan Pastine, Tuvana Pastine, Tom Humberstone",
+    isbn: "9781785780820",
+    cover: "/media/book-game-theory.jpg",
+    tools: [],
+    tint: ["#0f5b57", "#f5f5f4"],
+  },
+  {
     id: "fastai",
     title: "Deep Learning for Coders with fastai & PyTorch",
     author: "Jeremy Howard, Sylvain Gugger",

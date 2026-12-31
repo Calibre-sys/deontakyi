@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin } from "lucide-react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
-import LogoLoop from "@/components/bits/LogoLoop";
 import Magnet from "@/components/bits/Magnet";
 import PillNav from "@/components/bits/PillNav";
 import RotatingText from "@/components/bits/RotatingText";
@@ -8,11 +7,9 @@ import SpotlightCard from "@/components/bits/SpotlightCard";
 import Stack from "@/components/bits/Stack";
 import Topography from "@/components/bits/Topography";
 import { ThemeToggle } from "@/components/motion/theme-toggle";
-import { useViewer } from "@/components/viewer";
 import {
   ACTIVITIES,
   BOOKS,
-  CERTS,
   COLLECTIONS,
   EDUCATION,
   ENTRIES,
@@ -310,61 +307,32 @@ export function BuiltSection() {
 export function ResearchSection() {
   return (
     <Block id="research" title="Papers">
-      <ol className="grid gap-5 lg:grid-cols-2">
-        {PAPERS.map((paper, i) => (
-          <Reveal as="li" key={paper.id} delay={i * 0.06} className="min-w-0">
-            <PaperCard paper={paper} />
+      <ol className="divide-y divide-border border-y border-border">
+        {PAPERS.map((paper) => (
+          <Reveal as="li" key={paper.id} id={`paper-${paper.id}`} className="scroll-mt-24 py-8">
+            <h3 className="max-w-[60rem] text-[1.25rem] leading-[1.35] tracking-[-0.015em] sm:text-[1.375rem]">
+              <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener" className="decoration-border-strong underline-offset-4 hover:underline">
+                {paper.title}
+              </a>
+            </h3>
+            <p className="mt-3 max-w-[60rem] text-[0.9375rem] leading-relaxed text-muted-foreground">
+              {paper.authors.map((a, j) => (
+                <Fragment key={a}>
+                  <span className={a === ME_AS_AUTHOR ? "font-semibold text-foreground" : undefined}>{a}</span>
+                  {j < paper.authors.length - 1 ? ", " : ""}
+                </Fragment>
+              ))}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1">
+              <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener" className="link inline-flex items-center gap-1 font-medium">
+                Read the paper <ArrowUpRight className="size-4" />
+              </a>
+              <CiteButton paper={paper} />
+            </div>
           </Reveal>
         ))}
       </ol>
     </Block>
-  );
-}
-
-function PaperCard({ paper }: { paper: Paper }) {
-  const view = useViewer();
-  return (
-    <article id={`paper-${paper.id}`} className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <p className="kicker">{paper.venue}</p>
-      <h3 className="mt-3 text-[1.5rem] leading-[1.2] tracking-[-0.02em] sm:text-[1.75rem]">{paper.plainTitle}</h3>
-      <p className="mt-4 text-ink-2">{paper.summary}</p>
-
-      <button
-        type="button"
-        onClick={() => view({ title: paper.title, items: [{ src: paper.screenshot, caption: `${paper.venue}, ${paper.detail}` }] })}
-        className="mt-6 block overflow-hidden rounded-xl border border-border bg-white"
-        aria-label={`See the publisher page for ${paper.title}`}
-      >
-        <img src={paper.screenshot} alt="" loading="lazy" className="aspect-[16/8] w-full object-cover object-left-top" />
-      </button>
-
-      <details className="group mt-6 border-t border-border pt-4">
-        <summary className="cursor-pointer list-none text-[0.9375rem] font-medium text-foreground marker:hidden">
-          <span className="inline-flex items-center gap-1.5">
-            Full title and authors <ArrowDown className="size-3.5 transition-transform group-open:rotate-180" />
-          </span>
-        </summary>
-        <p className="mt-3 text-[0.9375rem] font-medium text-foreground">{paper.title}</p>
-        <p className="mt-2 text-[0.875rem] leading-relaxed text-muted-foreground">
-          {paper.authors.map((a, j) => (
-            <Fragment key={a}>
-              <span className={a === ME_AS_AUTHOR ? "font-semibold text-foreground" : undefined}>{a}</span>
-              {j < paper.authors.length - 1 ? ", " : ""}
-            </Fragment>
-          ))}
-        </p>
-        <p className="mt-2 text-[0.875rem] text-muted-foreground">
-          {paper.venue}, {paper.detail}
-        </p>
-      </details>
-
-      <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
-        <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noopener" className="link inline-flex items-center gap-1 font-medium">
-          Read the paper <ArrowUpRight className="size-4" />
-        </a>
-        <CiteButton paper={paper} />
-      </div>
-    </article>
   );
 }
 
@@ -471,7 +439,7 @@ export function AboutSection() {
 
 export function JobsSection() {
   return (
-    <Block id="experience" title="Where I’ve worked">
+    <Block id="experience" title="Professional experience">
       <ol className="divide-y divide-border border-y border-border">
         {EXPERIENCE.map((job) => (
           <Reveal as="li" key={job.org} className="grid gap-5 py-8 lg:grid-cols-12">
@@ -496,65 +464,20 @@ export function JobsSection() {
   );
 }
 
-/* ───────── Learning: React Bits LogoLoop of tools, then courses and books ───────── */
+/* ───────── On my desk: the books ───────── */
 
-const LOOP_TOOLS: ToolKey[] = ["python", "pytorch", "tensorflow", "sklearn", "pandas", "numpy", "jupyter", "fastapi", "langchain", "react", "node", "javascript", "appsscript", "sheets", "git"];
-
-export function LearningSection() {
-  const view = useViewer();
-  const logos = LOOP_TOOLS.map((t) => ({
-    node: (
-      <span className="inline-flex items-center gap-2 text-muted-foreground">
-        <svg viewBox="0 0 24 24" aria-hidden className="size-6" fill="currentColor">
-          <path d={TOOLS[t].icon.path} />
-        </svg>
-        <span className="text-[0.9375rem] font-medium">{TOOLS[t].name}</span>
-      </span>
-    ),
-    title: TOOLS[t].name,
-    ariaLabel: TOOLS[t].name,
-  }));
-
+export function DeskSection() {
   return (
-    <Block id="learning" title="Stuff I use and stuff I’m learning">
-      <div className="mb-14">
-        <LogoLoop logos={logos} speed={40} gap={44} logoHeight={28} pauseOnHover fadeOut fadeOutColor="var(--background)" ariaLabel="Tools I use" intro={false} />
-      </div>
-
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {CERTS.map((c, i) => (
-          <li key={c.id} className="min-w-0">
-            <button
-              type="button"
-              onClick={() =>
-                view({ title: "Certificates", items: CERTS.map((x) => ({ src: x.preview, file: x.pdf, caption: `${x.title}, ${x.issuer}, ${x.date}` })), start: i })
-              }
-              className="flex w-full items-center gap-4 rounded-xl border border-border p-4 text-left transition-colors hover:border-border-strong hover:bg-card"
-            >
-              <Logo src={c.issuer === "DataCamp" ? "/logos/datacamp.png" : "/logos/365-data-science.png"} name={c.issuer} />
-              <span className="min-w-0">
-                <span className="block truncate font-medium text-foreground">{c.title}</span>
-                <span className="block text-[0.875rem] text-muted-foreground">
-                  {c.issuer}, {c.date}
-                </span>
-              </span>
-            </button>
+    <Block id="desk" title="On my desk">
+      <ul className="grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-8">
+        {BOOKS.map((book) => (
+          <li key={book.id} className="min-w-0">
+            <BookCover book={book} className="overflow-hidden rounded-md shadow-book" />
+            <p className="mt-3 text-[0.9375rem] leading-snug font-semibold text-foreground">{book.title}</p>
+            <p className="text-[0.8125rem] text-muted-foreground">{book.author}</p>
           </li>
         ))}
       </ul>
-
-      <div className="mt-16">
-        <h3 className="text-title tracking-[-0.02em]">On my desk</h3>
-        <ul className="mt-6 grid grid-cols-3 gap-4 sm:max-w-[36rem] sm:gap-6">
-          {BOOKS.map((book) => (
-            <li key={book.id} className="min-w-0">
-              <BookCover book={book} className="overflow-hidden rounded-md shadow-book" />
-              <p className="mt-3 text-[0.9375rem] leading-snug font-semibold text-foreground">{book.title}</p>
-              <p className="text-[0.8125rem] text-muted-foreground">{book.author}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
     </Block>
   );
 }
