@@ -47,7 +47,7 @@ const NAV = [
 /** Twelve columns inside the container, one gap. */
 const GRID = "grid gap-x-[var(--gap-columns)] lg:grid-cols-12";
 
-function useCv() {
+export function useCv() {
   const view = useViewer();
   return () => view({ title: `CV, ${PROFILE.name}`, items: [{ src: PROFILE.cv }] });
 }
@@ -231,7 +231,7 @@ export function Work() {
   );
 }
 
-function CaseVisual({ project }: { project: Project }) {
+export function CaseVisual({ project }: { project: Project }) {
   return (
     <WindowFrame title={project.address !== project.name ? project.address : undefined}>
       {project.video ? (
@@ -387,7 +387,7 @@ function PaperRow({ paper }: { paper: Paper }) {
   );
 }
 
-function CopyCitation({ paper }: { paper: Paper }) {
+export function CopyCitation({ paper }: { paper: Paper }) {
   const [copied, setCopied] = useState(false);
   const text = `${paper.authors.join(", ")} (${paper.year}). ${paper.title}. ${paper.venue}. https://doi.org/${paper.doi}`;
   return (
@@ -679,7 +679,7 @@ const MASKED_EMAIL = PROFILE.email[0] + "•".repeat(at - 1) + PROFILE.email.sli
 const MASKED_PHONE = PROFILE.phone.replace(/\d/g, (d, i) => (i < 4 || i >= PROFILE.phone.length - 3 ? d : "•"));
 
 /** The contact card: name peeks out of the purse, details are on the card once it's opened. */
-function ContactCard() {
+export function ContactCard() {
   return (
     <CardFolder
       title={`contact card for ${PROFILE.name}`}
@@ -784,7 +784,7 @@ export function Footer() {
   );
 }
 
-function Logo({ src, name, wide }: { src?: string; name: string; wide?: boolean }) {
+export function Logo({ src, name, wide }: { src?: string; name: string; wide?: boolean }) {
   const initials = name
     .replace(/[^A-Za-z ]/g, "")
     .split(" ")

@@ -1,54 +1,43 @@
 import { MotionConfig } from "motion/react";
-import { useCallback, useEffect, useState } from "react";
-import { About, Credentials, Experience, Footer, Header, Hero, MapSection, Moments, ProjectsPage, Publications, Work } from "@/components/site";
-import { PageLoader } from "@/components/page-loader";
+import { useEffect } from "react";
+import { AboutSection, BuiltSection, HomeFooter, HomeHero, JobsSection, LearningSection, NavBar, ResearchSection, Stats } from "@/components/home";
+import { ProjectsPage } from "@/components/site";
 import { ViewerProvider } from "@/components/viewer";
 import { COLLECTIONS } from "@/data";
-import { startScramble } from "@/lib/scramble";
 
 export function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const collection = COLLECTIONS.find((c) => c.path === path);
-  const [booted, setBooted] = useState(false);
-  const onBooted = useCallback(() => setBooted(true), []);
 
   useEffect(() => {
-    document.title = collection
-      ? `${collection.title}, Deon Takyi-Amponsem`
-      : "Deon Takyi-Amponsem";
+    document.title = collection ? `${collection.title}, Deon Takyi-Amponsem` : "Deon Takyi-Amponsem";
   }, [collection]);
-
-  // The text on screen decodes once, as the boot screen leaves.
-  useEffect(() => {
-    if (!booted) return;
-    return startScramble(document.body);
-  }, [booted]);
 
   return (
     <MotionConfig reducedMotion="user">
       <ViewerProvider>
-        <PageLoader onDone={onBooted} />
         <a href="#main" className="sr-only z-50 bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
           Skip to content
         </a>
-        <Header />
+        <NavBar />
         <main id="main">
           {collection ? (
-            <ProjectsPage id={collection.id} />
+            <div className="pt-20">
+              <ProjectsPage id={collection.id} />
+            </div>
           ) : (
             <>
-              <Hero />
-              <About />
-              <MapSection />
-              <Work />
-              <Publications />
-              <Experience />
-              <Credentials />
-              <Moments />
+              <HomeHero />
+              <Stats />
+              <BuiltSection />
+              <ResearchSection />
+              <AboutSection />
+              <JobsSection />
+              <LearningSection />
             </>
           )}
         </main>
-        <Footer />
+        <HomeFooter />
       </ViewerProvider>
     </MotionConfig>
   );

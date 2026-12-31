@@ -20,12 +20,32 @@ export const PROFILE = {
 
 export const INTERESTS = ["subsurface systems", "physics-informed ML", "causal time series"];
 
+/* ── The new home page copy ── */
+
+/** Rotates in the hero after "Right now I'm". Keep each one short. */
+export const NOW = [
+  "leading ML research at a KNUST lab",
+  "doing national service at SOH Energy",
+  "working through the fastai course",
+  "automating boring office stuff",
+];
+
+/** Numbers that count up under the hero. */
+export const STATS = [
+  { value: 2, suffix: "", label: "papers with my name on them" },
+  { value: 455, suffix: "", label: "people said yes to an email script I wrote in two days" },
+  { value: 90, suffix: "%+", label: "less time spent on each order at SOH Energy" },
+  { value: 7, suffix: "", label: "online courses finished, mostly deep learning" },
+];
+
 /* ── Publications ── */
 
 export type Paper = {
   id: string;
   year: string;
   title: string;
+  /** What the paper is about, in plain words. */
+  plainTitle: string;
   venue: string;
   detail: string;
   doi: string;
@@ -45,6 +65,7 @@ export const PAPERS: Paper[] = [
     year: "2025",
     title:
       "Automated hydraulic flow unit determination using FZI-Z-score probability, K-means clustering with autoencoders, and machine learning classification: a case study of the Subei Basin, China",
+    plainTitle: "Sorting rock into flow units, with no labels",
     venue: "Journal of Applied Geophysics",
     detail: "Elsevier, Vol. 240, Art. 105778",
     doi: "10.1016/j.jappgeo.2025.105778",
@@ -58,7 +79,7 @@ export const PAPERS: Paper[] = [
       "Turkson Kwesi Duodu",
     ],
     summary:
-      "An autoencoder + K-means pipeline that discovers rock types with no labels, then a neural net that predicts them in wells it has never seen. Replaces a manual workflow; tested on five wells in China's Subei Basin.",
+      "Normally someone groups rock into flow units by hand. We let an autoencoder and K-means find the groups on their own, then trained a neural net to predict them in wells it had never seen. We tested it on five wells in China's Subei Basin.",
     methods: ["Autoencoders", "K-means", "MLP classification", "Flow zone indicator"],
     tools: ["python", "sklearn", "pandas", "numpy"],
     cover: "/media/jag-cover.jpg",
@@ -68,6 +89,7 @@ export const PAPERS: Paper[] = [
     id: "injectors",
     year: "2026",
     title: "Analyzing the Effects of Water Injectors on Oil Production Using Causality Models",
+    plainTitle: "Which water injectors actually help which oil wells?",
     venue: "SPE Africa Technology Conference",
     detail: "Abidjan, Paper SPE-233427-MS",
     doi: "10.2118/233427-MS",
@@ -82,7 +104,7 @@ export const PAPERS: Paper[] = [
       "Kwadwo Fosu Adom",
     ],
     summary:
-      "Causal inference on multivariate time series (VAR, VECM) to find which wells drive which, from production history alone. No physical tests needed.",
+      "You pump water into some wells to push oil out of others, but it's hard to tell which injector is helping which producer. We used causality models on the production history alone to work that out, no field tests needed.",
     methods: ["VAR", "VECM", "Granger causality", "Time series"],
     tools: ["python", "pandas", "numpy", "jupyter"],
     screenshot: "/media/paper-waterinjectors.png",
@@ -227,8 +249,8 @@ export const PROJECTS: Project[] = [
     name: "RescharAI",
     kind: "reservoir characterization software",
     year: "2025",
-    tagline: "Reservoir characterization software.",
-    built: "A desktop app. Clustering finds the flow units, regression with residual correction finds net pay, and engineers use it without writing code. Applied to field data with GNPC.",
+    tagline: "Reservoir characterization, no code needed.",
+    built: "You load your well data, it groups the rock into flow units and picks out the net pay. I built it at the lab so engineers can use our models without opening Python. We've run it on field data with GNPC.",
     tools: ["python", "fastapi", "sklearn", "pytorch"],
     video: "/media/reschar-demo.mp4",
     poster: "/media/reschar-poster.jpg",
@@ -240,8 +262,8 @@ export const PROJECTS: Project[] = [
     name: "Fortell",
     kind: "no-code ML web app",
     year: "2025",
-    tagline: "Upload a spreadsheet, get a paper.",
-    built: "It cleans the data, trains and compares several models, then LLM agents write the results up with citations. Exports to PDF, Word or LaTeX.",
+    tagline: "Drop in a spreadsheet, get a paper back.",
+    built: "It cleans your data, trains a few models and compares them, then LLM agents write it all up with citations. You can export to PDF, Word or LaTeX.",
     tools: ["python", "react", "node"],
     video: "/media/fortell-demo.mp4",
     poster: "/media/fortell-poster.jpg",
@@ -253,8 +275,8 @@ export const PROJECTS: Project[] = [
     name: "Manpower outreach automation",
     kind: "workflow automation",
     year: "2025",
-    tagline: "Replaced a phone campaign with email.",
-    built: "Apps Script emails with one-click replies, every answer logged to a sheet, and a follow-up after three days. Built in two days.",
+    tagline: "I swapped 900 phone calls for one script.",
+    built: "Instead of calling everyone, I wrote an Apps Script that sends an email with one-click replies, logs every answer to a sheet and follows up after three days. It took two days to build.",
     outcome: { value: "455 of 880", label: "Said yes, without a single phone call" },
     tools: ["appsscript", "sheets", "javascript"],
     visual: "outreach",
@@ -266,8 +288,8 @@ export const PROJECTS: Project[] = [
     name: "AI recruitment agent",
     kind: "LLM agent",
     year: "2025",
-    tagline: "Screens and ranks CVs.",
-    built: "An agent that reads each CV against the role, scores and ranks the candidates, and drafts the emails to send.",
+    tagline: "It reads the CVs so you don't have to.",
+    built: "An agent that checks each CV against the role, ranks the candidates and drafts the emails to send them.",
     tools: ["python", "appsscript", "sheets"],
     visual: "recruiter",
     address: "Shortlist",
@@ -278,8 +300,8 @@ export const PROJECTS: Project[] = [
     name: "SOH Order Management",
     kind: "operations software",
     year: "2025",
-    tagline: "Order management for SOH Energy.",
-    built: "It makes the documents, sends the emails and tracks every order for a fuel distributor.",
+    tagline: "Order tracking for a fuel distributor.",
+    built: "It makes the documents, sends the emails and keeps track of every order at SOH Energy, so nobody is chasing paperwork.",
     outcome: { value: "90%+", label: "Less time spent on each order" },
     tools: ["appsscript", "sheets", "javascript"],
     video: "/media/soh-demo.mp4",
