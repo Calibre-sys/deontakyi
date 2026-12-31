@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Portfolio of Deon Takyi-Amponsem — petroleum engineer and builder, applied ML for physical systems",
+  "description": "Portfolio of Deon Takyi-Amponsem — subsurface engineer and builder, applied ML for physical systems",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

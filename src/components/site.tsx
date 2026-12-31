@@ -129,7 +129,7 @@ export function Hero() {
           </h1>
           <div className="lg:col-span-4">
             <p className="max-w-[38ch] text-lead leading-[1.45] text-ink-2">
-              Petroleum engineer in {PROFILE.location}, and a self-taught developer. I use machine learning on rocks, wells and reservoirs, and turn it into tools people use.
+              Subsurface engineer in {PROFILE.location}, and a self-taught developer. I use machine learning on rocks, wells and reservoirs, and turn it into tools people use.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#work" className="btn">

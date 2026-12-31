@@ -154,7 +154,7 @@ export function HomeHero() {
         </p>
         <h1 className="text-display leading-[0.92] tracking-[-0.045em]">Hey, I’m Deon.</h1>
         <p className="mt-6 max-w-[34ch] text-[clamp(1.375rem,1rem+1.4vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink-2">
-          I’m a petroleum engineer who spent too much time on my PC and got into machine learning. So now I build machine learning stuff.
+          I’m a subsurface engineer who spent too much time on my PC and got into machine learning. So now I build machine learning stuff.
         </p>
 
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem]">
@@ -396,10 +396,12 @@ function CiteButton({ paper }: { paper: Paper }) {
 export function AboutSection() {
   const photos = MOMENTS.map((m) => (
     <figure key={m.src} className="relative size-full">
-      <img src={m.src} alt={m.caption} draggable={false} className="size-full object-cover" />
+      <img src={m.src} alt={m.alt ?? m.caption} draggable={false} className="size-full object-cover" />
+      {m.caption && (
       <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-4 pt-10 pb-3 text-[0.875rem] font-medium text-white">
         {m.caption}
       </figcaption>
+      )}
     </figure>
   ));
 

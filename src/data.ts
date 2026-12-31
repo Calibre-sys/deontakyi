@@ -5,7 +5,7 @@ import type { VisualKind } from "@/components/visuals";
 
 export const PROFILE = {
   name: "Deon Takyi-Amponsem",
-  role: "Petroleum engineer",
+  role: "Subsurface engineer",
   focus: "Machine learning on rocks, wells and reservoirs",
   location: "Accra, Ghana",
   email: "deontakyiamponsem@gmail.com",
@@ -358,7 +358,8 @@ export const ACTIVITIES = [
   { logo: undefined as string | undefined, name: "Building Bytes Pitch Program", detail: "Participant, Kumasi" },
 ];
 
-export const MOMENTS = [
+export const MOMENTS: { src: string; caption: string; alt?: string; place: string; w: number; h: number }[] = [
+  { src: "/media/deon-dinner.jpg", caption: "", alt: "Deon at a dinner event, smiling at the camera", place: "", w: 667, h: 1000 },
   { src: "/media/atc-2026.jpg", caption: "SPE ATC 2026, Abidjan", place: "", w: 480, h: 640 },
   { src: "/media/buildingbytes-1.jpg", caption: "Building Bytes, Kumasi", place: "", w: 1080, h: 720 },
   { src: "/media/energy4me-1.jpg", caption: "SPE Energy4me", place: "", w: 800, h: 312 },
