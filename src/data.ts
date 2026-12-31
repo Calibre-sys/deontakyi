@@ -24,7 +24,7 @@ export const INTERESTS = ["subsurface systems", "physics-informed ML", "causal t
 
 /** Rotates in the hero after "Right now I'm". Keep each one short. */
 export const NOW = [
-  "leading ML research at a KNUST lab",
+  "leading ML research at the iDPRS lab",
   "learning scientific machine learning",
   "working through the fastai course",
   "automating boring office stuff",
@@ -311,7 +311,7 @@ export const EXPERIENCE = [
     when: "Sep 2024 – Present",
     logo: "/logos/knust.png",
     tools: ["python", "pytorch", "sklearn", "jupyter"] as ToolKey[],
-    org: "AI-DPRS Research Lab, KNUST",
+    org: "iDPRS Research Lab",
     role: "Reservoir Characterization Lead (ML research)",
     points: [
       "Co-built an autoencoder + clustering system for hydraulic flow units, published in the Journal of Applied Geophysics",
@@ -408,7 +408,7 @@ export const BOOKS: Book[] = [
 ];
 
 export const REFERENCES = [
-  { name: "Dr. Stephen Adjei", role: "Principal Investigator, AI-DPRS, and Lecturer, KNUST" },
+  { name: "Dr. Stephen Adjei", role: "Principal Investigator, iDPRS, and Lecturer, KNUST" },
   { name: "Mr. Felix Andoh", role: "Operator, Tema Tank Farm" },
 ];
 

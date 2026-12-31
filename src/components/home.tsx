@@ -244,7 +244,6 @@ export function BuiltSection() {
     <Block
       id="work"
       title="Stuff I’ve built"
-      intro="Some of it is research software, some of it is me automating office work so nobody has to do it by hand."
     >
       <Reveal as="article" id={`case-${lead.id}`} className="grid scroll-mt-24 gap-10 lg:grid-cols-12 lg:items-center">
         <div className="min-w-0 lg:col-span-7">
@@ -310,7 +309,7 @@ export function BuiltSection() {
 
 export function ResearchSection() {
   return (
-    <Block id="research" title="Papers" intro="Two so far, both from the lab at KNUST. Here’s what they’re about in normal words.">
+    <Block id="research" title="Papers">
       <ol className="grid gap-5 lg:grid-cols-2">
         {PAPERS.map((paper, i) => (
           <Reveal as="li" key={paper.id} delay={i * 0.06} className="min-w-0">
@@ -413,7 +412,7 @@ export function AboutSection() {
             at a time, and it stuck.
           </p>
           <p>
-            These days I lead the reservoir characterization work at an ML research lab at KNUST, where we teach models to read core and well data.
+            These days I lead the reservoir characterization work at the iDPRS lab, where we teach models to read core and well data.
           </p>
           <p>
             What I want to dig into next:{" "}
@@ -516,7 +515,7 @@ export function LearningSection() {
   }));
 
   return (
-    <Block id="learning" title="Stuff I use and stuff I’m learning" intro="I mostly learn by building something, breaking it and reading up on why. Courses fill in the gaps.">
+    <Block id="learning" title="Stuff I use and stuff I’m learning">
       <div className="mb-14">
         <LogoLoop logos={logos} speed={40} gap={44} logoHeight={28} pauseOnHover fadeOut fadeOutColor="var(--background)" ariaLabel="Tools I use" intro={false} />
       </div>
