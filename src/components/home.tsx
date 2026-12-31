@@ -48,11 +48,11 @@ const NAV_ITEMS = [
   { label: "Contact", href: "/#contact" },
 ];
 
-/** Text Deon still needs to fill in. Shows up loud on purpose so it can't ship by accident. */
-export function Placeholder({ children }: { children: ReactNode }) {
+/** The yellow dashed highlight on the "what's next" line. */
+export function Highlight({ children }: { children: ReactNode }) {
   return (
-    <mark className="rounded-md border border-dashed border-amber-500 bg-amber-400/15 px-1.5 py-0.5 text-[0.95em] text-amber-700 dark:text-amber-300">
-      [fill in: {children}]
+    <mark className="rounded-md border border-dashed border-amber-500 bg-amber-400/15 box-decoration-clone px-1.5 py-0.5 text-[0.95em] text-amber-700 dark:text-amber-300">
+      {children}
     </mark>
   );
 }
@@ -457,8 +457,11 @@ export function AboutSection() {
             These days I lead the reservoir characterization work at an ML research lab at KNUST, where we teach models to read core and well data.
           </p>
           <p>
-            Right now I’m learning scientific machine learning and working toward multiscale modelling. The big picture for me is AI for energy. I came in through
-            petroleum, but I’m heading toward cleaner energy like geothermal and carbon storage, and I’m open to wherever that leads.
+            What I want to dig into next:{" "}
+            <Highlight>
+              scientific machine learning and multiscale modelling, aimed at AI for energy. I came in through petroleum, but I’m heading toward cleaner energy like
+              geothermal and carbon storage, and I’m open to wherever that leads.
+            </Highlight>
           </p>
           <p>
             Away from the laptop I volunteer with SPE Energy4me, visiting schools to talk about where energy comes from, and I like watching football. Football, not soccer.
