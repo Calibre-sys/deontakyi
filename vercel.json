@@ -1,5 +1,8 @@
 {
-  "rewrites": [{ "source": "/projects/:path*", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/projects/:path*", "destination": "/index.html" },
+    { "source": "/blog", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(assets|rescharai-demo/assets)/(.*)",

@@ -751,6 +751,7 @@ function ContactDetails() {
         {[
           { href: PROFILE.github, text: "GitHub" },
           { href: PROFILE.linkedin, text: "LinkedIn" },
+          { href: PROFILE.x, text: "X" },
         ].map((l) => (
           <a key={l.text} href={l.href} target="_blank" rel="noopener" className={cn(link, "inline-flex items-center gap-0.5")}>
             {l.text} <ArrowUpRight aria-hidden className="size-3 text-white/45" />

@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin } from "lucide-react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { siX } from "simple-icons";
 import Magnet from "@/components/bits/Magnet";
 import PillNav from "@/components/bits/PillNav";
 import RotatingText from "@/components/bits/RotatingText";
@@ -40,8 +41,17 @@ const NAV_ITEMS = [
   { label: "Work", href: "/#work" },
   { label: "Research", href: "/#research" },
   { label: "About", href: "/#about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/#contact" },
 ];
+
+function XMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
+      <path d={siX.path} />
+    </svg>
+  );
+}
 
 /** The yellow dashed highlight on the "what's next" line. */
 export function Highlight({ children }: { children: ReactNode }) {
@@ -57,11 +67,13 @@ export function Highlight({ children }: { children: ReactNode }) {
 export function NavBar() {
   const { resolvedTheme } = useTheme();
   const openCv = useCv();
-  const [active, setActive] = useState<string | undefined>(undefined);
+  const onBlog = window.location.pathname.replace(/\/+$/, "") === "/blog";
+  const [active, setActive] = useState<string | undefined>(onBlog ? "/blog" : undefined);
 
   // Light up the section that's on screen.
   useEffect(() => {
-    const ids = NAV_ITEMS.map((i) => i.href.split("#")[1]);
+    if (onBlog) return;
+    const ids = NAV_ITEMS.filter((i) => i.href.includes("#")).map((i) => i.href.split("#")[1]);
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
     const io = new IntersectionObserver(
@@ -73,7 +85,7 @@ export function NavBar() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [onBlog]);
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 pt-4">
@@ -108,6 +120,15 @@ export function NavBar() {
             className="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-card-2 hover:text-foreground"
           >
             <GithubMark className="size-[1.125rem]" />
+          </a>
+          <a
+            href={PROFILE.x}
+            target="_blank"
+            rel="noopener"
+            aria-label="X"
+            className="flex size-9 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-card-2 hover:text-foreground"
+          >
+            <XMark className="size-4" />
           </a>
           <ThemeToggle variant="circle-blur" start="top-right" className="size-9 rounded-full text-muted-foreground hover:bg-card-2 hover:text-foreground" iconClassName="size-4" />
           <button type="button" onClick={openCv} className="h-9 rounded-full bg-foreground px-4 text-[0.875rem] font-medium text-background transition-opacity hover:opacity-85">
@@ -504,6 +525,9 @@ export function HomeFooter() {
               <a href={PROFILE.linkedin} target="_blank" rel="noopener" className="btn btn-ghost">
                 LinkedIn <ArrowUpRight className="size-4" />
               </a>
+              <a href={PROFILE.x} target="_blank" rel="noopener" className="btn btn-ghost">
+                <XMark className="size-3.5" /> X
+              </a>
               <button type="button" onClick={openCv} className="btn btn-ghost">
                 <FileText className="size-4" /> CV
               </button>
@@ -527,5 +551,24 @@ export function HomeFooter() {
         </div>
       </div>
     </footer>
+  );
+}
+
+/* ───────── Blog: nothing yet ───────── */
+
+export function BlogPage() {
+  return (
+    <section className="container-x flex min-h-[70svh] flex-col justify-center pt-32 pb-20">
+      <h1 className="text-display-s leading-[1] tracking-[-0.03em]">Blog</h1>
+      <p className="mt-6 text-lead text-ink-2">First post coming soon.</p>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <a href="/" className="btn btn-ghost">
+          <ArrowRight className="size-4 rotate-180" /> Back home
+        </a>
+        <a href={PROFILE.x} target="_blank" rel="noopener" className="btn btn-ghost">
+          <XMark className="size-3.5" /> Follow on X for updates
+        </a>
+      </div>
+    </section>
   );
 }

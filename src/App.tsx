@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
-import { AboutSection, BuiltSection, HomeFooter, HomeHero, JobsSection, DeskSection, NavBar, ResearchSection } from "@/components/home";
+import { AboutSection, BlogPage, BuiltSection, HomeFooter, HomeHero, JobsSection, DeskSection, NavBar, ResearchSection } from "@/components/home";
 import { ProjectsPage } from "@/components/site";
 import { ViewerProvider } from "@/components/viewer";
 import { COLLECTIONS } from "@/data";
@@ -8,10 +8,11 @@ import { COLLECTIONS } from "@/data";
 export function App() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const collection = COLLECTIONS.find((c) => c.path === path);
+  const blog = path === "/blog";
 
   useEffect(() => {
-    document.title = collection ? `${collection.title}, Deon Takyi-Amponsem` : "Deon Takyi-Amponsem";
-  }, [collection]);
+    document.title = collection ? `${collection.title}, Deon Takyi-Amponsem` : blog ? "Blog, Deon Takyi-Amponsem" : "Deon Takyi-Amponsem";
+  }, [collection, blog]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -21,7 +22,9 @@ export function App() {
         </a>
         <NavBar />
         <main id="main">
-          {collection ? (
+          {blog ? (
+            <BlogPage />
+          ) : collection ? (
             <div className="pt-20">
               <ProjectsPage id={collection.id} />
             </div>

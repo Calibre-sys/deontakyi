@@ -13,6 +13,7 @@ export const PROFILE = {
   phoneHref: "tel:+233592763423",
   github: "https://github.com/Calibre-sys",
   linkedin: "https://www.linkedin.com/in/deon-takyi-amponsem",
+  x: "https://x.com/deontsys",
   cv: "/Deon-Takyi-Amponsem-CV.pdf",
   portrait: "/portrait-card.jpg",
 };
