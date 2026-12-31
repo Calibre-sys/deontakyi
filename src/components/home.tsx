@@ -222,6 +222,13 @@ function Block({ id, kicker, title, intro, children, className }: { id: string; 
   );
 }
 
+/** Brand colour for a logo, unless it's so dark it would vanish on the dark theme. */
+function brandFill(hex: string) {
+  const n = parseInt(hex, 16);
+  const lum = 0.2126 * ((n >> 16) & 255) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255);
+  return lum < 60 ? "currentColor" : `#${hex}`;
+}
+
 /** Small tool tags with their logos. */
 export function ToolChips({ tools, className }: { tools: ToolKey[]; className?: string }) {
   if (!tools.length) return null;
@@ -229,7 +236,7 @@ export function ToolChips({ tools, className }: { tools: ToolKey[]; className?: 
     <ul className={cn("flex flex-wrap gap-1.5", className)} aria-label={`Tools used: ${tools.map((t) => TOOLS[t].name).join(", ")}`}>
       {tools.map((t) => (
         <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-2.5 py-1 text-[0.8125rem] text-muted-foreground">
-          <svg viewBox="0 0 24 24" aria-hidden className="size-3.5" fill={`#${TOOLS[t].icon.hex}`}>
+          <svg viewBox="0 0 24 24" aria-hidden className="size-3.5" fill={brandFill(TOOLS[t].icon.hex)}>
             <path d={TOOLS[t].icon.path} />
           </svg>
           {TOOLS[t].name}
