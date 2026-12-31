@@ -154,9 +154,9 @@ export function HomeHero() {
         <p className="mb-6 inline-flex items-center gap-2 text-[0.9375rem] text-muted-foreground">
           <MapPin className="size-4" /> {PROFILE.location}
         </p>
-        <h1 className="text-display leading-[0.92] tracking-[-0.045em]">Hi, I’m Deon.</h1>
+        <h1 className="text-display leading-[0.92] tracking-[-0.045em]">Hey, I’m Deon.</h1>
         <p className="mt-6 max-w-[34ch] text-[clamp(1.375rem,1rem+1.4vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink-2">
-          I studied petroleum engineering, got way too curious about machine learning, and now I build tools that make sense of rocks, wells and reservoirs.
+          I spent too much time on my PC, so I figured I might as well learn how machine learning works. Now I point it at rocks, wells and reservoirs (and sometimes my own spreadsheets).
         </p>
 
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem]">
@@ -450,18 +450,18 @@ export function AboutSection() {
       <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
         <div className="min-w-0 space-y-5 text-[1.125rem] leading-relaxed text-ink-2 lg:col-span-7">
           <p>
-            <span className="text-foreground">I grew up in Ghana and studied petroleum engineering at KNUST.</span> Somewhere in the middle of that I spent way too much time
-            on my PC trying to figure out how machine learning actually works. It stuck.
+            <span className="text-foreground">I grew up in Ghana and studied petroleum engineering at KNUST.</span> The machine learning came later, one laptop session
+            at a time, and it stuck.
           </p>
           <p>
-            These days I lead the reservoir characterization work at an ML research lab at KNUST, where we teach models to read core and well data. I’m also doing my national
-            service at SOH Energy, which mostly means I end up automating things.
+            These days I lead the reservoir characterization work at an ML research lab at KNUST, where we teach models to read core and well data.
           </p>
           <p>
-            What I want to dig into next: <Placeholder>the kind of problems you want to work on next, e.g. geothermal, carbon storage, models that keep checking themselves against new data</Placeholder>
+            Right now I’m learning scientific machine learning and working toward multiscale modelling. The big picture for me is AI for energy. I came in through
+            petroleum, but I’m heading toward cleaner energy like geothermal and carbon storage, and I’m open to wherever that leads.
           </p>
           <p>
-            Away from the laptop I volunteer with SPE Energy4me, visiting schools to talk about where energy comes from, and I play defense in soccer.
+            Away from the laptop I volunteer with SPE Energy4me, visiting schools to talk about where energy comes from, and I like watching football. Football, not soccer.
           </p>
 
           <div className="grid gap-8 pt-6 sm:grid-cols-2">

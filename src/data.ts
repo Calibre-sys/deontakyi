@@ -25,7 +25,7 @@ export const INTERESTS = ["subsurface systems", "physics-informed ML", "causal t
 /** Rotates in the hero after "Right now I'm". Keep each one short. */
 export const NOW = [
   "leading ML research at a KNUST lab",
-  "doing national service at SOH Energy",
+  "learning scientific machine learning",
   "working through the fastai course",
   "automating boring office stuff",
 ];
@@ -332,7 +332,7 @@ export const EXPERIENCE = [
     logo: "/logos/soh-energy.png",
     tools: ["appsscript", "sheets", "javascript"] as ToolKey[],
     org: "SOH Energy",
-    role: "Business Development / Technical Associate, National Service",
+    role: "Business Development / Technical Associate",
     points: [
       "Built the order management system that cut processing time by 90%+",
       "Replaced a 900-contact phone campaign with an email automation: 455 of 880 converted, zero calls",
