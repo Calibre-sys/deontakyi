@@ -417,8 +417,7 @@ export function AboutSection() {
           <p>
             What I want to dig into next:{" "}
             <Highlight>
-              scientific machine learning and multiscale modelling, aimed at AI for energy. I came in through petroleum, but I’m heading toward cleaner energy like
-              geothermal and carbon storage, and I’m open to wherever that leads.
+              scientific machine learning and multiscale modelling, aimed at AI for energy and toward cleaner energy like geothermal and carbon storage.
             </Highlight>
           </p>
           <p>
