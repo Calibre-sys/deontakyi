@@ -1,6 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { useEffect } from "react";
-import { AboutSection, BuiltSection, HomeFooter, HomeHero, JobsSection, LearningSection, NavBar, ResearchSection, Stats } from "@/components/home";
+import { AboutSection, BuiltSection, HomeFooter, HomeHero, JobsSection, LearningSection, NavBar, ResearchSection } from "@/components/home";
 import { ProjectsPage } from "@/components/site";
 import { ViewerProvider } from "@/components/viewer";
 import { COLLECTIONS } from "@/data";
@@ -28,7 +28,6 @@ export function App() {
           ) : (
             <>
               <HomeHero />
-              <Stats />
               <BuiltSection />
               <ResearchSection />
               <AboutSection />

@@ -30,13 +30,6 @@ export const NOW = [
   "automating boring office stuff",
 ];
 
-/** Numbers that count up under the hero. */
-export const STATS = [
-  { value: 2, suffix: "", label: "papers with my name on them" },
-  { value: 455, suffix: "", label: "people said yes to an email script I wrote in two days" },
-  { value: 90, suffix: "%+", label: "less time spent on each order at SOH Energy" },
-  { value: 7, suffix: "", label: "online courses finished, mostly deep learning" },
-];
 
 /* ── Publications ── */
 

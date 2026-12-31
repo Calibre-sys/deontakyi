@@ -1,6 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin } from "lucide-react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
-import CountUp from "@/components/bits/CountUp";
 import LogoLoop from "@/components/bits/LogoLoop";
 import Magnet from "@/components/bits/Magnet";
 import PillNav from "@/components/bits/PillNav";
@@ -24,7 +23,6 @@ import {
   PAPERS,
   PROFILE,
   PROJECTS,
-  STATS,
   type Paper,
   type Project,
 } from "@/data";
@@ -156,7 +154,7 @@ export function HomeHero() {
         </p>
         <h1 className="text-display leading-[0.92] tracking-[-0.045em]">Hey, I’m Deon.</h1>
         <p className="mt-6 max-w-[34ch] text-[clamp(1.375rem,1rem+1.4vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink-2">
-          I spent too much time on my PC, so I figured I might as well learn how machine learning works. Now I point it at rocks, wells and reservoirs (and sometimes my own spreadsheets).
+          I’m a petroleum engineer who spent too much time on my PC and got into machine learning. So now I build machine learning stuff.
         </p>
 
         <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem]">
@@ -185,36 +183,13 @@ export function HomeHero() {
   );
 }
 
-/* ───────── The quick numbers: React Bits CountUp ───────── */
+/* ───────── Section shell: a plain title, one line under it ───────── */
 
-export function Stats() {
-  return (
-    <section aria-label="Some numbers" className="container-x">
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-4">
-        {STATS.map((s) => (
-          <div key={s.label} className="bg-background p-6 sm:p-8">
-            <dt className="sr-only">{s.label}</dt>
-            <dd>
-              <p className="num text-[clamp(2.25rem,1.6rem+2vw,3.25rem)] leading-none font-medium tracking-[-0.04em] text-foreground">
-                <CountUp to={s.value} duration={1.6} suffix={s.suffix} trigger="view" />
-              </p>
-              <p className="mt-3 max-w-[24ch] text-[0.9375rem] leading-snug text-muted-foreground">{s.label}</p>
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-/* ───────── Section shell: a small kicker, a plain title, one line under it ───────── */
-
-function Block({ id, kicker, title, intro, children, className }: { id: string; kicker: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
+function Block({ id, title, intro, children, className }: { id: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={cn("container-x scroll-mt-24 py-20 sm:py-28", className)}>
       <Reveal className="mb-12 max-w-[46rem]">
-        <p className="kicker">{kicker}</p>
-        <h2 className="mt-3 section-title">{title}</h2>
+        <h2 className="section-title">{title}</h2>
         {intro && <p className="mt-4 text-lead leading-relaxed text-ink-2">{intro}</p>}
       </Reveal>
       {children}
@@ -268,7 +243,6 @@ export function BuiltSection() {
   return (
     <Block
       id="work"
-      kicker="Work"
       title="Stuff I’ve built"
       intro="Some of it is research software, some of it is me automating office work so nobody has to do it by hand."
     >
@@ -277,8 +251,7 @@ export function BuiltSection() {
           <CaseVisual project={lead} />
         </div>
         <div className="min-w-0 lg:col-span-5 lg:pl-6">
-          <p className="kicker">The big one · {lead.year}</p>
-          <h3 className="mt-2 text-display-s leading-[1] tracking-[-0.03em]">{lead.name}</h3>
+          <h3 className="text-display-s leading-[1] tracking-[-0.03em]">{lead.name}</h3>
           <p className="mt-3 text-lead text-foreground">{lead.tagline}</p>
           <p className="mt-4 max-w-[52ch] text-ink-2">{lead.built}</p>
           <ProjectLinks project={lead} />
@@ -302,20 +275,8 @@ export function BuiltSection() {
             >
               <CaseVisual project={p} />
               <div className="mt-6 flex flex-1 flex-col px-1">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="text-title tracking-[-0.02em]">{p.name}</h3>
-                  <span className="kicker shrink-0">
-                    {p.year}
-                    {p.private ? " · private" : ""}
-                  </span>
-                </div>
+                <h3 className="text-title tracking-[-0.02em]">{p.name}</h3>
                 <p className="mt-1.5 text-[1.0625rem] font-medium text-foreground">{p.tagline}</p>
-                {p.outcome && (
-                  <p className="mt-4 flex items-baseline gap-3">
-                    <span className="num text-[2rem] leading-none font-medium tracking-[-0.03em] text-foreground">{p.outcome.value}</span>
-                    <span className="text-[0.9375rem] text-muted-foreground">{p.outcome.label}</span>
-                  </p>
-                )}
                 <p className="mt-4 text-[0.975rem] text-ink-2">{p.built}</p>
                 <ProjectLinks project={p} />
                 <ToolChips tools={p.tools} className="mt-auto pt-6" />
@@ -349,7 +310,7 @@ export function BuiltSection() {
 
 export function ResearchSection() {
   return (
-    <Block id="research" kicker="Research" title="Papers" intro="Two so far, both from the lab at KNUST. Here’s what they’re about in normal words.">
+    <Block id="research" title="Papers" intro="Two so far, both from the lab at KNUST. Here’s what they’re about in normal words.">
       <ol className="grid gap-5 lg:grid-cols-2">
         {PAPERS.map((paper, i) => (
           <Reveal as="li" key={paper.id} delay={i * 0.06} className="min-w-0">
@@ -365,9 +326,7 @@ function PaperCard({ paper }: { paper: Paper }) {
   const view = useViewer();
   return (
     <article id={`paper-${paper.id}`} className="flex h-full scroll-mt-24 flex-col rounded-2xl border border-border bg-card p-6 sm:p-8">
-      <p className="kicker">
-        {paper.year} · {paper.venue}
-      </p>
+      <p className="kicker">{paper.venue}</p>
       <h3 className="mt-3 text-[1.5rem] leading-[1.2] tracking-[-0.02em] sm:text-[1.75rem]">{paper.plainTitle}</h3>
       <p className="mt-4 text-ink-2">{paper.summary}</p>
 
@@ -446,7 +405,7 @@ export function AboutSection() {
   ));
 
   return (
-    <Block id="about" kicker="About" title="The short version">
+    <Block id="about" title="The short version">
       <div className="grid gap-14 lg:grid-cols-12 lg:items-start">
         <div className="min-w-0 space-y-5 text-[1.125rem] leading-relaxed text-ink-2 lg:col-span-7">
           <p>
@@ -512,7 +471,7 @@ export function AboutSection() {
 
 export function JobsSection() {
   return (
-    <Block id="experience" kicker="Experience" title="Where I’ve worked">
+    <Block id="experience" title="Where I’ve worked">
       <ol className="divide-y divide-border border-y border-border">
         {EXPERIENCE.map((job) => (
           <Reveal as="li" key={job.org} className="grid gap-5 py-8 lg:grid-cols-12">
@@ -557,7 +516,7 @@ export function LearningSection() {
   }));
 
   return (
-    <Block id="learning" kicker="Learning" title="Stuff I use and stuff I’m learning" intro="I mostly learn by building something, breaking it and reading up on why. Courses fill in the gaps.">
+    <Block id="learning" title="Stuff I use and stuff I’m learning" intro="I mostly learn by building something, breaking it and reading up on why. Courses fill in the gaps.">
       <div className="mb-14">
         <LogoLoop logos={logos} speed={40} gap={44} logoHeight={28} pauseOnHover fadeOut fadeOutColor="var(--background)" ariaLabel="Tools I use" intro={false} />
       </div>
@@ -609,8 +568,7 @@ export function HomeFooter() {
       <div className="container-x">
         <div id="contact" className="grid scroll-mt-24 gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <p className="kicker">Contact</p>
-            <h2 className="mt-3 text-display-s leading-[1] tracking-[-0.03em]">Say hi.</h2>
+            <h2 className="text-display-s leading-[1] tracking-[-0.03em]">Say hi.</h2>
             <p className="mt-5 max-w-[40ch] text-lead text-ink-2">
               Want to work on something together, or just talk rocks and ML? Email is the quickest way to reach me.
             </p>
