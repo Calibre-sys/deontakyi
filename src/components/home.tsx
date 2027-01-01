@@ -1,9 +1,12 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin } from "lucide-react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { siX } from "simple-icons";
+import BlurText from "@/components/bits/BlurText";
 import Magnet from "@/components/bits/Magnet";
 import PillNav from "@/components/bits/PillNav";
 import RotatingText from "@/components/bits/RotatingText";
+import ShinyText from "@/components/bits/ShinyText";
+import TrueFocus from "@/components/bits/TrueFocus";
 import SpotlightCard from "@/components/bits/SpotlightCard";
 import Stack from "@/components/bits/Stack";
 import Topography from "@/components/bits/Topography";
@@ -170,7 +173,19 @@ export function HomeHero() {
         <p className="mb-6 inline-flex items-center gap-2 text-[0.9375rem] text-muted-foreground">
           <MapPin className="size-4" /> {PROFILE.location}
         </p>
-        <h1 className="text-display leading-[0.92] tracking-[-0.045em]">Hey, I’m Deon.</h1>
+        <h1 className="text-display leading-[0.92] tracking-[-0.045em]">
+          <TrueFocus
+            sentence="Hey, I’m Deon."
+            focusStyle="brackets"
+            borderColor={dark ? "#5eead4" : "#0f766e"}
+            blurAmount={3}
+            unfocusedOpacity={0.55}
+            animationDuration={0.5}
+            pauseBetweenAnimations={1.4}
+            cornerSize={18}
+            borderWidth={3}
+          />
+        </h1>
         <p className="mt-6 max-w-[34ch] text-[clamp(1.375rem,1rem+1.4vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink-2">
           I’m a subsurface engineer who spent too much time on my laptop and got into machine learning. So now I build machine learning stuff.
         </p>
@@ -206,10 +221,12 @@ export function HomeHero() {
 function Block({ id, title, intro, children, className }: { id: string; title: string; intro?: ReactNode; children: ReactNode; className?: string }) {
   return (
     <section id={id} className={cn("container-x scroll-mt-24 py-20 sm:py-28", className)}>
-      <Reveal className="mb-12 max-w-[46rem]">
-        <h2 className="section-title">{title}</h2>
+      <div className="mb-12 max-w-[46rem]">
+        <h2 className="section-title">
+          <BlurText text={title} animateBy="words" trigger="view" delay={60} stepDuration={0.28} direction="bottom" distance={14} blur={8} threshold={0.4} />
+        </h2>
         {intro && <p className="mt-4 text-lead leading-relaxed text-ink-2">{intro}</p>}
-      </Reveal>
+      </div>
       {children}
     </section>
   );
@@ -512,7 +529,9 @@ export function HomeFooter() {
       <div className="container-x">
         <div id="contact" className="grid scroll-mt-24 gap-14 py-20 sm:py-28 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6">
-            <h2 className="text-display-s leading-[1] tracking-[-0.03em]">Say hi.</h2>
+            <h2 className="text-display-s leading-[1] tracking-[-0.03em]">
+              <BlurText text="Say hi." animateBy="words" trigger="view" delay={60} stepDuration={0.28} direction="bottom" distance={14} blur={8} threshold={0.4} />
+            </h2>
             <p className="mt-5 max-w-[40ch] text-lead text-ink-2">
               Want to work on something together, or just talk rocks and ML? Email is the quickest way to reach me.
             </p>
@@ -557,10 +576,16 @@ export function HomeFooter() {
 /* ───────── Blog: nothing yet ───────── */
 
 export function BlogPage() {
+  const { resolvedTheme } = useTheme();
+  const dark = resolvedTheme === "dark";
   return (
     <section className="container-x flex min-h-[70svh] flex-col justify-center pt-32 pb-20">
-      <h1 className="text-display-s leading-[1] tracking-[-0.03em]">Blog</h1>
-      <p className="mt-6 text-lead text-ink-2">First post coming soon.</p>
+      <h1 className="text-display-s leading-[1] tracking-[-0.03em]">
+        <BlurText text="Blog" trigger="load" delay={60} stepDuration={0.3} direction="bottom" distance={16} blur={10} />
+      </h1>
+      <p className="mt-6 text-lead">
+        <ShinyText text="First post coming soon." color={dark ? "#a0a0a8" : "#6b6b73"} shineColor={dark ? "#fafafa" : "#0a0a0a"} speed={3} delay={1.2} />
+      </p>
       <div className="mt-10 flex flex-wrap gap-3">
         <a href="/" className="btn btn-ghost">
           <ArrowRight className="size-4 rotate-180" /> Back home
