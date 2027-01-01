@@ -360,13 +360,13 @@ export const ACTIVITIES = [
 ];
 
 export const MOMENTS: { src: string; caption: string; alt?: string; place: string; w: number; h: number }[] = [
-  { src: "/media/deon-dinner.jpg", caption: "", alt: "Deon at a dinner event, smiling at the camera", place: "", w: 667, h: 1000 },
+  { src: "/media/energy4me-2.jpg", caption: "Energy4me school visit", place: "", w: 480, h: 319 },
   { src: "/media/atc-2026.jpg", caption: "SPE ATC 2026, Abidjan", place: "", w: 480, h: 640 },
   { src: "/media/buildingbytes-1.jpg", caption: "Building Bytes, Kumasi", place: "", w: 1080, h: 720 },
-  { src: "/media/energy4me-1.jpg", caption: "SPE Energy4me", place: "", w: 800, h: 312 },
   { src: "/portrait-card.jpg", caption: "Accra", place: "", w: 900, h: 1200 },
+  { src: "/media/deon-dinner.jpg", caption: "", alt: "Deon at a dinner event, smiling at the camera", place: "", w: 667, h: 1000 },
   { src: "/media/buildingbytes-2.jpg", caption: "Building Bytes demo day", place: "", w: 1080, h: 720 },
-  { src: "/media/energy4me-2.jpg", caption: "Energy4me school visit", place: "", w: 480, h: 319 },
+  { src: "/media/energy4me-1.jpg", caption: "SPE Energy4me", place: "", w: 800, h: 312 },
 ];
 
 /* ── Reading ── */
