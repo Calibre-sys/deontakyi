@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin } from "lucide-react";
+import { motion } from "motion/react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { siX } from "simple-icons";
 import BlurText from "@/components/bits/BlurText";
@@ -145,9 +146,23 @@ export function NavBar() {
 
 /* ───────── Hero: React Bits Topography (contour lines, like a geology map) + RotatingText ───────── */
 
+const HERO_INTRO = "I’m a subsurface engineer who spent too much time on my laptop and got into machine learning. So now I build machine learning stuff.";
+
 export function HomeHero() {
   const { resolvedTheme } = useTheme();
   const dark = resolvedTheme === "dark";
+  // Plays once per page load: focus on "Hey,", then "I'm Deon.", then the intro streams in, then the rest.
+  const [nameDone, setNameDone] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
+  // Safety net: never leave the buttons hidden if an animation doesn't report back.
+  useEffect(() => {
+    const t1 = window.setTimeout(() => setNameDone(true), 5000);
+    const t2 = window.setTimeout(() => setIntroDone(true), 8000);
+    return () => {
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+    };
+  }, []);
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden">
       <div className="absolute inset-0 -z-10" aria-hidden>
@@ -182,36 +197,58 @@ export function HomeHero() {
             blurAmount={3}
             unfocusedOpacity={0.55}
             animationDuration={0.5}
-            pauseBetweenAnimations={1.4}
+            pauseBetweenAnimations={0.9}
+            once
+            onDone={() => setNameDone(true)}
             cornerSize={18}
             borderWidth={3}
           />
         </h1>
         <p className="mt-6 max-w-[34ch] text-[clamp(1.375rem,1rem+1.4vw,2.125rem)] leading-[1.25] tracking-[-0.02em] text-ink-2">
-          I’m a subsurface engineer who spent too much time on my laptop and got into machine learning. So now I build machine learning stuff.
+          {nameDone ? (
+            <BlurText
+              text={HERO_INTRO}
+              animateBy="words"
+              trigger="load"
+              delay={45}
+              stepDuration={0.22}
+              direction="bottom"
+              distance={6}
+              blur={6}
+              onAnimationComplete={() => setIntroDone(true)}
+            />
+          ) : (
+            <span className="invisible">{HERO_INTRO}</span>
+          )}
         </p>
 
-        <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem]">
-          <span className="text-muted-foreground">Right now I’m</span>
-          <RotatingText
-            texts={NOW}
-            effect="slide"
-            rotationInterval={2600}
-            staggerDuration={0.012}
-            splitBy="words"
-            mainClassName="overflow-hidden rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground"
-            elementLevelClassName="pb-0.5"
-          />
-        </p>
-
-        <div className="mt-10 flex flex-wrap gap-3">
-          <a href="#work" className="btn">
-            See what I’ve built <ArrowDown className="size-4" />
-          </a>
-          <a href="#contact" className="btn btn-ghost">
-            <Mail className="size-4" /> Say hi
-          </a>
-        </div>
+        <motion.div
+          initial={false}
+          animate={introDone ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <p className="mt-8 flex flex-wrap items-center gap-x-2 gap-y-2 text-[1.0625rem]">
+            <span className="text-muted-foreground">Right now I’m</span>
+            <RotatingText
+              texts={NOW}
+              effect="slide"
+              rotationInterval={2600}
+              staggerDuration={0.012}
+              splitBy="words"
+              mainClassName="overflow-hidden rounded-full border border-border bg-card px-3 py-1 font-medium text-foreground"
+              elementLevelClassName="pb-0.5"
+            />
+          </p>
+  
+          <div className="mt-10 flex flex-wrap gap-3">
+            <a href="#work" className="btn">
+              See what I’ve built <ArrowDown className="size-4" />
+            </a>
+            <a href="#contact" className="btn btn-ghost">
+              <Mail className="size-4" /> Say hi
+            </a>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

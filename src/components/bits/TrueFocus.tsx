@@ -23,6 +23,9 @@ interface TrueFocusProps {
   unfocusedOpacity?: number;
   className?: string;
   wordClassName?: string;
+  /** Visit each word once, then stop with every word sharp and the frame gone. */
+  once?: boolean;
+  onDone?: () => void;
 }
 
 interface FocusRect {
@@ -60,11 +63,18 @@ const TrueFocus: FC<TrueFocusProps> = ({
   borderWidth = 3,
   unfocusedOpacity = 1,
   className = '',
-  wordClassName = ''
+  wordClassName = '',
+  once = false,
+  onDone
 }) => {
   const words = sentence.split(separator).filter(word => word.trim() !== '');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [focusRect, setFocusRect] = useState<FocusRect | null>(null);
+  const [done, setDone] = useState(false);
+  const indexRef = useRef(0);
+  indexRef.current = currentIndex;
+  const doneRef = useRef(onDone);
+  doneRef.current = onDone;
   const containerRef = useRef<HTMLSpanElement>(null);
   const wordRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const reduceMotion = useReducedMotion();
@@ -76,9 +86,21 @@ const TrueFocus: FC<TrueFocusProps> = ({
     : { duration, ease: SMOOTH_EASE };
 
   useEffect(() => {
-    if (manualMode || words.length < 2) return;
+    if (done) doneRef.current?.();
+  }, [done]);
+
+  useEffect(() => {
+    if (manualMode || words.length < 2 || done) return;
+    if (once && reduceMotion) {
+      setDone(true);
+      return;
+    }
     const interval = setInterval(
       () => {
+        if (once && indexRef.current >= words.length - 1) {
+          setDone(true);
+          return;
+        }
         const roll = Math.random();
         setCurrentIndex(prev => {
           const current = prev % words.length;
@@ -90,7 +112,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
       (animationDuration + pauseBetweenAnimations) * 1000
     );
     return () => clearInterval(interval);
-  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order]);
+  }, [manualMode, animationDuration, pauseBetweenAnimations, words.length, order, once, done, reduceMotion]);
 
   useIsomorphicLayoutEffect(() => {
     const container = containerRef.current;
@@ -172,7 +194,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
       )}
 
       {words.map((word, index) => {
-        const isActive = index === activeIndex;
+        const isActive = done || index === activeIndex;
         return (
           <span
             key={index}
@@ -197,7 +219,11 @@ const TrueFocus: FC<TrueFocusProps> = ({
       })}
 
       {shapes && corners && focusStyle !== 'highlight' && (
-        <span className="absolute top-0 left-0 block pointer-events-none" aria-hidden="true">
+        <span
+          className="absolute top-0 left-0 block pointer-events-none"
+          aria-hidden="true"
+          style={{ opacity: done ? 0 : 1, transition: `opacity ${duration}s ease-in` }}
+        >
           {focusStyle === 'box' && (
             <motion.span
               className="absolute left-0 top-0 box-border rounded-md"
