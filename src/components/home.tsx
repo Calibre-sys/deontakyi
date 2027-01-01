@@ -173,10 +173,9 @@ export function HomeHero() {
         <p className="mb-6 inline-flex items-center gap-2 text-[0.9375rem] text-muted-foreground">
           <MapPin className="size-4" /> {PROFILE.location}
         </p>
-        <h1 className="flex flex-wrap items-center gap-x-[0.28em] text-display leading-[0.92] tracking-[-0.045em]">
-          <span>Hey,</span>
+        <h1 className="text-display leading-[0.92] tracking-[-0.045em]">
           <TrueFocus
-            sentence="I’m Deon."
+            sentence="Hey,|I’m Deon."
             separator="|"
             focusStyle="brackets"
             borderColor={dark ? "#5eead4" : "#0f766e"}

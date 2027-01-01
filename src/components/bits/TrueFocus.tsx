@@ -159,7 +159,7 @@ const TrueFocus: FC<TrueFocusProps> = ({
       className={`relative flex flex-wrap items-center gap-x-[0.28em] outline-none select-none ${className}`}
       ref={containerRef}
     >
-      <span className="sr-only">{sentence}</span>
+      <span className="sr-only">{words.join(" ")}</span>
       {focusStyle === 'highlight' && shapes && (
         <motion.span
           className="pointer-events-none absolute left-0 top-0 rounded-md"
