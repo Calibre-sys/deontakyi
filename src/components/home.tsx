@@ -3,6 +3,7 @@ import { motion } from "motion/react";
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { siX } from "simple-icons";
 import BlurText from "@/components/bits/BlurText";
+import GlitchText from "@/components/bits/GlitchText";
 import Magnet from "@/components/bits/Magnet";
 import PillNav from "@/components/bits/PillNav";
 import RotatingText from "@/components/bits/RotatingText";
@@ -619,7 +620,9 @@ export function BlogPage() {
   return (
     <section className="container-x flex min-h-[70svh] flex-col justify-center pt-32 pb-20">
       <h1 className="text-display-s leading-[1] tracking-[-0.03em]">
-        <BlurText text="Blog" trigger="load" delay={60} stepDuration={0.3} direction="bottom" distance={16} blur={10} />
+        <GlitchText mode="rgb" intensity={0.35} speed={0.6} offset={6} shadowColors={["#ff3b5c", "#2dd4bf"]}>
+          Blog
+        </GlitchText>
       </h1>
       <p className="mt-6 text-lead">
         <ShinyText text="First post coming soon." color={dark ? "#a0a0a8" : "#6b6b73"} shineColor={dark ? "#fafafa" : "#0a0a0a"} speed={3} delay={1.2} />
